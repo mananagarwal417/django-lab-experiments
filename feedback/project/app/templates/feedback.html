@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <title>Document</title>
+    <style>
+        input:focus, textarea:focus {
+            border: 2px solid red;
+        }
+
+        .feedback_item:nth-child(odd){
+            background-color: lightblue;
+        }
+
+        .feedback_item:nth-child(even){
+            background-color: lightgrey;
+        }
+    </style>
+</head>
+<body>
+    <h1>Feedback Form</h1>
+    <form method="POST" id="feedbackForm">
+    {% csrf_token %}
+    <label for="name">Name:</label>
+    <input type="text" name="name" id="name">
+    <label for="message">Feedback:</label>
+    <textarea name="feedback" id="feedback"></textarea>
+    <button type="submit">Submit</button>
+    </form>
+
+    <div id="feedback_list"></div>
+    <script>
+        $('#feedbackForm').on('submit',function(e){
+            e.preventDefault();
+            $.ajax({
+                url:'/submit/',
+                type:'POST',
+                data:$('#feedbackForm').serialize(),
+                success:function(response){
+                    $('#feedback_list').prepend(
+                        '<div class="feedback_item">' + response.name + ':' + response.feedback + '</div>'
+                    )
+                    $('feedbackForm')[0].reset()
+                }
+            })
+        })
+    </script>
+</body>
+</html>

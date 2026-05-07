@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Faculty List</h1>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Branch</th>
+            <th>Title</th>
+            <th>ID</th>
+        </tr>
+        {% for faculty in faculty_list %}
+        <tr>
+            <td>{{ faculty.name }}</td>
+            <td>{{ faculty.branch }}</td>
+            <td>{{ faculty.title }}</td>
+            <td>{{ faculty.id }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="{% url 'add_faculty' %}">Add Faculty</a>
+</body>
+</html>

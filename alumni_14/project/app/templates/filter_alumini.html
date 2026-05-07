@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Filter Alumini</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Filter</button>
+    </form>
+    <br>
+    <a href="{% url 'all_alumini' %}">View All Alumini</a>
+    <br>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Graduation Year</th>
+            <th>usn</th>
+            <th>Company</th>
+        </tr>
+        {% for alumini in alumini %}
+        <tr>
+            <td>{{ alumini.name }}</td>
+            <td>{{ alumini.graduation_year }}</td>
+            <td>{{ alumini.usn }}</td>
+            <td>{{ alumini.company }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
